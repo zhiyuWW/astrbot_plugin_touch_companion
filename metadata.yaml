@@ -1,0 +1,7 @@
+name: astrbot_plugin_touch_companion
+display_name: 我会牵起你的手
+desc: 基于 CEP v2 协议的陪伴形象多模态触摸与实时互动插件：支持通过陪伴插件 CEP v2 生图门面生成真实形象、AstrBot「现实触及」可视化面板与 iOS「与你」全尺寸互动、识图部位识别、临时块人格回复与图生图形象反馈。
+help: 在 AstrBot 插件页面打开「现实触及」，先生成或上传陪伴形象，即可直接轻触/长按/轻抚画面或对话互动；iOS 端「与你」右上角会自动出现牵手互动按钮。
+version: 0.1.0
+author: zhiyuWW
+repo: "https://github.com/zhiyuWW/astrbot_plugin_touch_companion"

@@ -1,0 +1,53 @@
+{
+  "vision_provider_id": {
+    "description": "识图模型 Provider ID（留空则优先复用陪伴插件的视觉路由或 AstrBot 默认模型）",
+    "type": "string",
+    "default": ""
+  },
+  "default_aspect_ratio": {
+    "description": "生成陪伴形象的默认画幅比例",
+    "type": "string",
+    "options": [
+      "3:4",
+      "2:3",
+      "9:16",
+      "1:1"
+    ],
+    "default": "3:4"
+  },
+  "default_style_prompt": {
+    "description": "默认真实陪伴形象基础画风描述",
+    "type": "string",
+    "default": "natural candid portrait photography, soft window daylight, realistic skin texture, warm intimate atmosphere, shallow depth of field, high detail, 85mm lens"
+  },
+  "enable_img2img_feedback": {
+    "description": "互动后自动调用陪伴插件图生图更新陪伴形象",
+    "type": "bool",
+    "default": true
+  },
+  "enable_chat_appearance_sync": {
+    "description": "在互动模式中对话时自动根据情绪与回复微调陪伴形象",
+    "type": "bool",
+    "default": true
+  },
+  "enable_voice_feedback": {
+    "description": "互动回复时同步合成伴侣语音反馈（复用陪伴插件语音链路）",
+    "type": "bool",
+    "default": true
+  },
+  "sync_reply_to_chat": {
+    "description": "将互动产生的人格回复同步记录到伴侣私聊上下文",
+    "type": "bool",
+    "default": false
+  },
+  "interaction_cooldown_seconds": {
+    "description": "连续触摸触发的最小冷却秒数（防止误触连发）",
+    "type": "float",
+    "default": 2
+  },
+  "admin_panel_user_ids": {
+    "description": "额外允许访问面板的管理员用户名（逗号分隔，留空仅限 AstrBot 管理员）",
+    "type": "string",
+    "default": ""
+  }
+}

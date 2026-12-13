@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>我会牵起你的手 · 陪伴互动台</title>
+  <style>
+    :root {
+      --bg: #f5f7fc;
+      --surface: rgba(255, 255, 255, 0.84);
+      --border: rgba(15, 23, 42, 0.08);
+      --ink: #0b1020;
+      --muted: #5a6782;
+      --accent: #007aff;
+      --accent-soft: rgba(0, 122, 255, 0.12);
+      --pink: #ff2d55;
+      --radius: 22px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #090c14;
+        --surface: rgba(23, 30, 46, 0.84);
+        --border: rgba(255, 255, 255, 0.12);
+        --ink: #f5f7fc;
+        --muted: #9aa8c2;
+        --accent: #0a84ff;
+        --accent-soft: rgba(10, 132, 255, 0.18);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+      background: radial-gradient(circle at 12% 0%, rgba(0,122,255,.12), transparent 42%), var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(320px, 460px) 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
+    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    h1 { font-size: 20px; margin: 0; letter-spacing: -0.02em; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600;
+      padding: 5px 11px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .pill.ok { background: rgba(52, 199, 89, 0.15); color: #34c759; }
+    .pill.warn { background: rgba(255, 149, 0, 0.16); color: #ff9500; }
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(0,122,255,0.12), rgba(88,86,214,0.12));
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: crosshair;
+      user-select: none;
+    }
+    .stage img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .35s ease; }
+    .empty { text-align: center; padding: 28px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .ripple {
+      position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+      border-radius: 50%; border: 2.5px solid #ff2d55; background: rgba(255, 45, 85, 0.22);
+      pointer-events: none; animation: rippleOut .95s ease-out forwards;
+    }
+    @keyframes rippleOut {
+      0% { transform: scale(0.35); opacity: 1; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .stage-overlay {
+      position: absolute; left: 12px; right: 12px; bottom: 12px;
+      background: rgba(11, 16, 32, 0.72); color: #fff;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.5;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .stage-overlay .meta { font-size: 11px; opacity: 0.78; margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .gestures { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+    .chip {
+      border: 1px solid var(--border); background: transparent; color: var(--ink);
+      padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: all .18s ease;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: transparent; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+    input, select, textarea {
+      width: 100%; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(127, 127, 127, 0.08); color: var(--ink);
+      padding: 10px 12px; font-size: 13px; font-family: inherit; outline: none;
+    }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 10px 0 5px; }
+    .btn {
+      border: none; border-radius: 12px; padding: 10px 16px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      background: var(--accent); color: #fff; transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn.secondary { background: var(--accent-soft); color: var(--accent); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .log-item {
+      padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border);
+      margin-bottom: 8px; font-size: 13px; line-height: 1.5;
+    }
+    .log-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0; }
+    .thumb-btn {
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 6px 10px;
+      background: transparent; color: var(--ink); font-size: 12px; cursor: pointer; white-space: nowrap;
+    }
+    .thumb-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .status-line { font-size: 12px; color: var(--muted); margin-top: 8px; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card">
+      <div class="topbar">
+        <h1>我会牵起你的手</h1>
+        <span id="cepBadge" class="pill">连接检查中…</span>
+      </div>
+      <div id="stage" class="stage" title="轻点画面任意位置与她互动">
+        <div id="emptyHint" class="empty">
+          还没有生成真实陪伴形象。<br />
+          在右侧填好场景或直接点「生成陪伴形象」，即可借陪伴插件生图并开始互动。
+        </div>
+        <img id="portraitImg" alt="陪伴形象" style="display:none" />
+        <div id="replyOverlay" class="stage-overlay" style="display:none">
+          <div class="meta">
+            <span id="replyPart">轻触反馈</span>
+            <span id="replyMood"></span>
+          </div>
+          <div id="replyText"></div>
+        </div>
+      </div>
+
+      <div class="gestures" id="gestureBar">
+        <button class="chip active" data-gesture="tap">轻触</button>
+        <button class="chip" data-gesture="stroke">轻抚</button>
+        <button class="chip" data-gesture="hold_hand">牵手</button>
+        <button class="chip" data-gesture="pat">拍一拍</button>
+        <button class="chip" data-gesture="long_press">轻按</button>
+      </div>
+
+      <input id="touchNote" placeholder="可选：触摸时顺便轻声说一句…" />
+      <div id="statusLine" class="status-line">点击画面中她的任意部位，识图模型将自动识别并触发人格回复与形象反馈。</div>
+    </section>
+
+    <section style="display:flex; flex-direction:column; gap:16px;">
+      <div class="card">
+        <div class="topbar" style="margin-bottom:6px">
+          <h2 style="font-size:16px;margin:0">生成真实陪伴形象</h2>
+          <span id="imgBadge" class="pill">生图检查中</span>
+        </div>
+        <label for="sceneInput">场景与光线</label>
+        <input id="sceneInput" placeholder="例如：午后阳光洒进来的窗边咖啡桌、柔和自然光" />
+        <label for="outfitInput">穿搭与氛围</label>
+        <input id="outfitInput" placeholder="例如：米白色针织开衫，温暖安静的笑容" />
+        <label for="moodInput">初始神态</label>
+        <input id="moodInput" placeholder="例如：温柔看着镜头、带着一点期待" />
+        <div class="row">
+          <button id="genBtn" class="btn">生成陪伴形象</button>
+          <button id="uploadBtn" class="btn secondary">上传形象</button>
+          <input id="uploadFileInput" type="file" accept="image/*" style="display:none" />
+          <button id="resetBaseBtn" class="btn secondary">回到基础形象</button>
+          <button id="refreshBtn" class="btn secondary">刷新状态</button>
+        </div>
+        <div id="thumbsBar" class="thumbs"></div>
+      </div>
+
+      <div class="card">
+        <div class="topbar" style="margin-bottom:8px">
+          <h2 style="font-size:16px;margin:0">近期互动与形象反馈</h2>
+          <span id="countBadge" class="pill">0 条</span>
+        </div>
+        <div id="historyList">
+          <div class="empty" style="padding:14px">暂无互动记录。轻触左侧画面或从 iOS「与你」右上角开启牵手互动。</div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="/api/plugin/page/bridge-sdk.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
